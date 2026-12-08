@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --plane: #f6f6f4;
+  --surface: #ffffff;
+  --sunken: #f1f1ee;
+  --ink: #191919;
+  --ink-2: #57574f;
+  --ink-3: #8a8a83;
+  --line: #e6e5e1;
+  --line-2: #d4d3ce;
+  --accent: #1b64be;
+  --accent-ink: #1757ac;
+  --accent-wash: #edf3fb;
+  --good: #0a7f1f;
+  --good-wash: #e8f5ea;
+  --blocker: #dc3c3d;
+  --blocker-ink: #b02a2b;
+  --blocker-wash: #fcebeb;
+  --major: #e9773f;
+  --major-ink: #a94a17;
+  --major-wash: #fdf0e8;
+  --minor: #e5a400;
+  --minor-ink: #7f5b00;
+  --minor-wash: #fcf5e0;
+  --advisory: #8a8a83;
+  --advisory-ink: #57574f;
+  --advisory-wash: #f1f1ee;
+  --ai: #6a4ce2;
+  --ai-ink: #5236c4;
+  --ai-wash: #f1eefd;
+  --series-1: #257de0;
+  --grid: #ebebea;
+  --axis: #c2c2c2;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+  --color-good: var(--good);
+  --color-good-wash: var(--good-wash);
+  --color-blocker: var(--blocker);
+  --color-blocker-ink: var(--blocker-ink);
+  --color-blocker-wash: var(--blocker-wash);
+  --color-major: var(--major);
+  --color-major-ink: var(--major-ink);
+  --color-major-wash: var(--major-wash);
+  --color-minor: var(--minor);
+  --color-minor-ink: var(--minor-ink);
+  --color-minor-wash: var(--minor-wash);
+  --color-advisory: var(--advisory);
+  --color-advisory-ink: var(--advisory-ink);
+  --color-advisory-wash: var(--advisory-wash);
+  --color-ai: var(--ai);
+  --color-ai-ink: var(--ai-ink);
+  --color-ai-wash: var(--ai-wash);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--plane);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
 }
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Span highlights in the asset view */
+mark.hl {
+  background: transparent;
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.hl-blocker { background: rgba(220, 60, 61, 0.13); box-shadow: inset 0 -2px 0 var(--blocker); }
+mark.hl-major { background: rgba(233, 119, 63, 0.13); box-shadow: inset 0 -2px 0 var(--major); }
+mark.hl-minor { background: rgba(229, 164, 0, 0.14); box-shadow: inset 0 -2px 0 var(--minor); }
+mark.hl-advisory { background: rgba(138, 138, 131, 0.12); box-shadow: inset 0 -2px 0 var(--advisory); }
+mark.hl-ai { box-shadow: inset 0 -2px 0 var(--ai); background: rgba(106, 76, 226, 0.1); }
+mark.hl-active { outline: 2px solid var(--ink); outline-offset: 1px; }
+mark.hl-resolved { background: transparent; box-shadow: inset 0 -1px 0 var(--line-2); }
+
+ins.diff-add { background: #e3f3e5; color: #0a5c19; text-decoration: none; border-radius: 2px; }
+del.diff-del { background: #fbe4e4; color: #9c2222; border-radius: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 8px; }

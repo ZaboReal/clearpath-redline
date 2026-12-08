@@ -149,6 +149,10 @@ export async function scanUrl(opts: { url: string; origin: string; product: Prod
     const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1]?.trim();
     if (status >= 400) return { at, ok: false, httpStatus: status, excerpt: "", findings: [], url: finalUrl, pageTitle: title, error: `Page returned HTTP ${status}.` };
     const { text, mode } = extract(html);
+    // Absence checks ("no APR disclosure", "no #ad") only mean something next to a ClearPath offer.
+    if (mode === "page") {
+      return { at, ok: true, httpStatus: status, excerpt: text.slice(0, 1500), findings: [], url: finalUrl, pageTitle: title, extraction: mode, rateSheetId: CURRENT_RATE_SHEET.id, note: "ClearPath isn't mentioned on this page, so there's nothing to check." };
+    }
     const findings = analyze({ product: opts.product, channel: "affiliate_listing", fields: [{ key: "listing", label: "Live placement", text }], rateSheet: CURRENT_RATE_SHEET });
     let driftScore: number | undefined;
     let diff: ScanResult["diff"];

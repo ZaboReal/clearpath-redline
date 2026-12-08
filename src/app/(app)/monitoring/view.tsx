@@ -225,7 +225,9 @@ export default function MonitoringPage() {
                       <span className="truncate text-ink-2">{adhoc.result.pageTitle ?? adhoc.result.url}</span>
                       <span className="shrink-0 text-ink-3">extracted by {adhoc.result.extraction === "tagged" ? "ClearPath tag" : adhoc.result.extraction === "brand" ? "brand mentions" : "whole page"}</span>
                     </div>
-                    {adhoc.result.findings.length ? (
+                    {adhoc.result.note ? (
+                      <div className="rounded bg-sunken px-3 py-2 text-[12px] text-ink-2">{adhoc.result.note}</div>
+                    ) : adhoc.result.findings.length ? (
                       <div className="scroll-thin max-h-[420px] space-y-2 overflow-y-auto">
                         {SEVS.flatMap((sv) => adhoc.result!.findings.filter((f) => f.severity === sv)).map((f) => (
                           <FindingCard key={f.id} f={f} active={false} onSelect={() => {}} canAct={false} />

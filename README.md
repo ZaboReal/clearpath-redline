@@ -2,7 +2,7 @@
 
 Marketing compliance review for **ClearPath Financial** (fictional), a national consumer lender selling personal loans, credit cards and mortgage prequalification online and through affiliates. Built for the Promptarmor take-home.
 
-**Live:** __DEPLOY_URL__ · **Start at** `/about` for a five-minute walkthrough.
+**Live:** https://clearpath-redline.vercel.app · **Start at** `/about` for a five-minute walkthrough.
 
 ## The problem
 

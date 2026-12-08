@@ -203,6 +203,8 @@ export interface ScanResult {
   extraction?: "tagged" | "brand" | "page";
   rateSheetId?: string;
   error?: string;
+  /** Informational outcome, e.g. the page doesn't mention ClearPath. */
+  note?: string;
 }
 
 export interface RateSheet {

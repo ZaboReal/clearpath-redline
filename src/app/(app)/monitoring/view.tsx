@@ -89,7 +89,8 @@ export default function MonitoringPage() {
         </Card>
 
         <Card pad={false} title="Placements" action={<span className="text-[12px] text-ink-3">In production this runs nightly on a cron; here it runs on demand.</span>}>
-          <table className="w-full text-[12.5px]">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[860px] text-[12.5px]">
             <thead>
               <tr className="border-b border-line text-left text-[11px] tracking-wide text-ink-3 uppercase">
                 <th className="px-4 py-2 font-medium">Partner / page</th>
@@ -116,7 +117,7 @@ export default function MonitoringPage() {
                     <td className="px-2 py-2">
                       <ProductTag p={p.product} />
                     </td>
-                    <td className="px-2 py-2">
+                    <td className="px-2 py-2 whitespace-nowrap">
                       {s?.approval ? (
                         <>
                           <Mono>{s.approval.code}</Mono>
@@ -150,6 +151,7 @@ export default function MonitoringPage() {
               })}
             </tbody>
           </table>
+          </div>
         </Card>
 
         {selected && <PlacementDetail key={selected.id} p={selected} sub={approvedFor(selected, subs)} busy={busy.has(selected.id)} onScan={() => scan(selected)} notices={notices.filter((n) => n.placementId === selected.id)} />}
